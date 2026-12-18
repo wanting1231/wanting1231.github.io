@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="《总会更快一点》隐私政策（个人开发者：张子豪）">
+<title>《总会更快一点》隐私政策</title>
+<style>
+:root{
+  --navy:#0d1030;
+  --navy-2:#171c47;
+  --ink:#151a33;
+  --muted:#5a6589;
+  --line:#e3e8f5;
+  --bg:#f3f5fb;
+  --card:#ffffff;
+  --hot:#ffcf33;
+  --cyan:#35e6ff;
+  --link:#2456d6;
+  --soft:#eef2fd;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+  font-size:15.5px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(860px,calc(100% - 32px));margin:0 auto}
+
+/* ---------- 顶部深色标题区 ---------- */
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%, rgba(53,230,255,.20), transparent 62%),
+    radial-gradient(700px 380px at 0% 110%, rgba(255,207,51,.16), transparent 60%),
+    linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+  color:#fff;
+  padding:56px 0 46px;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 1px, transparent 1px 46px),
+    linear-gradient(180deg, rgba(255,255,255,.05), transparent 38%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 12px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:999px;
+  font-size:12px;
+  letter-spacing:.14em;
+  color:#dfe6ff;
+  background:rgba(255,255,255,.06);
+}
+.eyebrow i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px rgba(255,207,51,.8)}
+.hero h1{
+  margin:20px 0 10px;
+  font-size:clamp(26px,4.4vw,38px);
+  line-height:1.3;
+  letter-spacing:.01em;
+  font-weight:800;
+}
+.hero .lead{
+  margin:0;
+  max-width:640px;
+  color:#c5cdf2;
+  font-size:14.5px;
+  line-height:1.8;
+}
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:24px;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 13px;
+  border-radius:10px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.13);
+  font-size:13px;
+  color:#e7ebff;
+  white-space:nowrap;
+}
+.chip b{color:var(--hot);font-weight:700}
+
+/* ---------- 吸顶目录 ---------- */
+.toc{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(1.4) blur(12px);
+  -webkit-backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.toc-inner{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  overflow-x:auto;
+  padding:10px 0;
+  scrollbar-width:none;
+}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  padding:6px 12px;
+  border-radius:999px;
+  color:var(--muted);
+  font-size:13px;
+  white-space:nowrap;
+  transition:background .18s ease,color .18s ease;
+}
+.toc a:hover{background:var(--soft);color:var(--ink);text-decoration:none}
+.toc a.active{background:var(--navy);color:#fff}
+.toc a span{display:inline-block}
+
+/* ---------- 正文 ---------- */
+main{padding:28px 0 56px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 10px 30px rgba(21,26,51,.05);
+  padding:28px 30px;
+}
+.keypoints{
+  margin:0 0 22px;
+  border-radius:var(--radius);
+  border:1px solid #dbe3fb;
+  background:linear-gradient(180deg,#f7f9ff,#eef3ff);
+  padding:20px 24px;
+}
+.keypoints h2{
+  margin:0 0 10px;
+  padding:0;
+  border:0;
+  font-size:15px;
+  letter-spacing:.06em;
+  color:var(--navy);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.keypoints h2::before{
+  content:"";
+  width:4px;height:16px;border-radius:2px;
+  background:linear-gradient(180deg,var(--hot),#ff9d3c);
+}
+.keypoints ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.keypoints li{
+  position:relative;
+  padding-left:20px;
+  color:#333d63;
+  font-size:14.5px;
+  line-height:1.75;
+}
+.keypoints li::before{
+  content:"";
+  position:absolute;
+  left:2px;top:.72em;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 0 3px rgba(53,230,255,.16);
+}
+.keypoints li b{color:var(--navy)}
+
+section{padding-top:6px}
+section + section{margin-top:28px;padding-top:26px;border-top:1px dashed var(--line)}
+h2{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  margin:0 0 12px;
+  font-size:19px;
+  line-height:1.5;
+  color:var(--navy);
+  font-weight:800;
+}
+h2 .no{
+  flex:0 0 auto;
+  display:inline-block;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.06em;
+  color:var(--navy);
+  background:linear-gradient(180deg,var(--hot),#ffd95e);
+  border-radius:7px;
+  padding:2px 8px;
+  transform:translateY(-1px);
+}
+h3{
+  margin:20px 0 8px;
+  font-size:16px;
+  color:var(--ink);
+  font-weight:700;
+}
+p{margin:10px 0}
+.muted{color:var(--muted);font-size:13.5px}
+ul.doc,ol.doc{margin:10px 0;padding-left:1.35em}
+ul.doc li,ol.doc li{margin:6px 0}
+ul.doc li::marker{color:#8794c0}
+strong{color:var(--navy)}
+
+/* ---------- 表格 ---------- */
+.table-wrap{
+  margin:14px 0 6px;
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:12px;
+  -webkit-overflow-scrolling:touch;
+}
+table{
+  width:100%;
+  min-width:620px;
+  border-collapse:collapse;
+  font-size:14px;
+  line-height:1.7;
+  background:#fff;
+}
+th{
+  text-align:left;
+  padding:11px 14px;
+  background:#f2f5fe;
+  color:var(--navy);
+  font-weight:700;
+  white-space:nowrap;
+  border-bottom:1px solid var(--line);
+}
+td{
+  padding:11px 14px;
+  vertical-align:top;
+  border-bottom:1px solid var(--line);
+  color:#333d5f;
+}
+tr:last-child td{border-bottom:0}
+td b{color:var(--navy)}
+td a{word-break:break-all}
+.table-note{margin:8px 0 0;font-size:13px;color:var(--muted)}
+
+/* ---------- 联系卡片 ---------- */
+.contact{
+  margin-top:14px;
+  border:1px solid #dbe3fb;
+  background:linear-gradient(180deg,#f8faff,#f1f5ff);
+  border-radius:14px;
+  padding:18px 20px;
+}
+.contact-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 18px;
+  padding:8px 0;
+  border-bottom:1px dashed #dbe3fb;
+  font-size:14.5px;
+}
+.contact-row:last-child{border-bottom:0}
+.contact-row .k{
+  flex:0 0 92px;
+  color:var(--muted);
+  font-size:13.5px;
+}
+.contact-row .v{
+  flex:1 1 240px;
+  color:var(--ink);
+  word-break:break-all;
+}
+.contact-row .v a{font-weight:700}
+
+/* ---------- 页脚 ---------- */
+footer{
+  padding:0 0 44px;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
+footer p{margin:6px 0}
+
+/* ---------- 回到顶部 ---------- */
+#toTop{
+  position:fixed;
+  right:18px;
+  bottom:22px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:0;
+  background:var(--navy);
+  color:#fff;
+  font-size:17px;
+  line-height:1;
+  cursor:pointer;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(8px);
+  transition:opacity .22s ease,transform .22s ease,visibility .22s ease;
+  box-shadow:0 8px 22px rgba(13,16,48,.28);
+}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+@media (max-width:640px){
+  body{font-size:15px;line-height:1.82}
+  .hero{padding:40px 0 34px}
+  .wrap{width:calc(100% - 24px)}
+  .card{padding:20px 18px;border-radius:14px}
+  .keypoints{padding:16px 16px;border-radius:14px}
+  h2{font-size:17.5px}
+  .chip{font-size:12px;padding:6px 10px}
+  .contact-row .k{flex-basis:100%}
+  .contact-row .v{flex-basis:100%}
+}
+@media print{
+  body{background:#fff}
+  .hero{background:#fff;color:#000;padding:12px 0}
+  .hero .lead,.eyebrow,.meta{color:#333}
+  .eyebrow{border-color:#ccc;background:#fff}
+  .chip{border-color:#ccc;background:#fff;color:#000}
+  .toc,#toTop{display:none}
+  .card{border:0;box-shadow:none;padding:0}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><i></i><span>PRIVACY POLICY · 隐私政策</span></div>
+    <h1>《总会更快一点》隐私政策</h1>
+    <p class="lead">本政策适用于《总会更快一点》Android 应用（包名：com.yongwuzhijing.racer）及网页版，说明我们如何收集、使用、存储和保护你的信息，以及你享有的权利。</p>
+    <div class="meta">
+      <div class="chip"><span>更新日期：<b>2026 年 12 月 18 日</b></span></div>
+      <div class="chip"><span>生效日期：<b>2026 年 12 月 18 日</b></span></div>
+      <div class="chip"><span>适用版本：<b>v1.0.1</b></span></div>
+      <div class="chip"><span>开发者：<b>张子豪（个人开发者）</b></span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="政策目录">
+  <div class="wrap toc-inner">
+    <a href="#s1"><span>适用范围</span></a>
+    <a href="#s2"><span>收集的信息</span></a>
+    <a href="#s3"><span>权限说明</span></a>
+    <a href="#s4"><span>第三方服务</span></a>
+    <a href="#s5"><span>存储与保护</span></a>
+    <a href="#s6"><span>你的权利</span></a>
+    <a href="#s7"><span>未成年人</span></a>
+    <a href="#s8"><span>政策更新</span></a>
+    <a href="#s9"><span>联系我们</span></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="keypoints" aria-label="要点速览">
+    <h2>要点速览</h2>
+    <ul>
+      <li><b>无需注册账号：</b>不收集姓名、手机号、身份证号、位置、通讯录、相册、相机或麦克风等信息。</li>
+      <li><b>仅主动上传排行榜数据：</b>提交成绩时上传昵称、随机设备编号、成绩、距离、车辆和模式，用于生成全员排行榜。</li>
+      <li><b>仅申请必要权限：</b>网络、网络状态和振动；不申请定位、存储、相机等敏感权限。</li>
+      <li><b>访问统计：</b>使用腾讯 WorkBuddy 访问统计 SDK 收集页面访问、停留时长与匿名设备信息，用于改进体验。</li>
+      <li><b>你可以管理数据：</b>游戏内修改昵称、清除应用数据，或通过联系邮箱申请删除云端排行榜记录。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+
+    <section id="s1">
+      <h2><span class="no">01</span><span>适用范围与运营者</span></h2>
+      <p>1.1 本隐私政策（以下简称"本政策"）说明《总会更快一点》（以下简称"本应用"）的个人信息处理规则。我们深知个人信息对你的重要性，并会按照《中华人民共和国个人信息保护法》等法律法规的要求，遵循合法、正当、必要和诚信原则处理你的信息。</p>
+      <p>1.2 本应用的开发者与运营者为：<strong>张子豪（个人开发者）</strong>（以下简称"我们"）。联系方式见本政策第九部分。</p>
+      <p>1.3 本政策适用于 Android 应用程序（包名：<strong>com.yongwuzhijing.racer</strong>）及网页版。若你通过第三方应用商店、社交平台或浏览器访问本应用，该第三方自身的个人信息处理行为适用其自身的隐私政策，不适用本政策。</p>
+    </section>
+
+    <section id="s2">
+      <h2><span class="no">02</span><span>我们收集和使用哪些信息</span></h2>
+
+      <h3>2.1 无需注册账号</h3>
+      <p>本应用无需注册或登录账号即可游玩。我们不会收集你的姓名、手机号码、电子邮箱、身份证号码、精准定位、通讯录、短信、通话记录、相册、相机或麦克风内容，也不会读取你设备上其他应用的列表。</p>
+
+      <h3>2.2 仅保存在你设备上的信息</h3>
+      <p>为实现设置记忆、本机排行榜与个人统计，以下信息会保存在你设备本地的应用/浏览器存储空间（localStorage）中，<strong>不会自动上传</strong>：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th><span>信息类别</span></th><th><span>具体内容</span></th><th><span>用途</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span><b>随机设备编号</b></span></td>
+              <td><span>由应用随机生成的一段字符（如以 d 开头的编号），不包含任何硬件标识信息</span></td>
+              <td><span>仅用于在排行榜中区分设备、标亮你本人的成绩，不作为权限判断依据</span></td>
+            </tr>
+            <tr>
+              <td><span><b>玩家昵称</b></span></td>
+              <td><span>你在游戏内设置的昵称，或应用自动生成的默认昵称（1～12 个字符）</span></td>
+              <td><span>提交成绩时展示在排行榜；可在游戏菜单中随时修改</span></td>
+            </tr>
+            <tr>
+              <td><span><b>游戏记录</b></span></td>
+              <td><span>本机最高分、累计局数、总里程、各车辆成绩等</span></td>
+              <td><span>展示本机排行榜与个人统计</span></td>
+            </tr>
+            <tr>
+              <td><span><b>偏好设置</b></span></td>
+              <td><span>静音/声音开关等设置</span></td>
+              <td><span>记住你的使用偏好</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">你可以随时在设备系统设置中清除本应用数据，或在浏览器中清除本站点数据；卸载应用也会删除上述本地信息。</p>
+
+      <h3>2.3 全员排行榜（你主动提交成绩时上传）</h3>
+      <p>当你完成一局游戏并提交成绩时，为生成和更新"全员排行榜"，我们会通过 WorkBuddy 云服务向服务器传输以下信息：</p>
+      <ul class="doc">
+        <li>你设置的<strong>昵称</strong>；</li>
+        <li>上述<strong>随机设备编号</strong>；</li>
+        <li>本局的<strong>游戏成绩、行驶距离、使用车辆和游戏模式</strong>；</li>
+        <li>提交时间等生成记录所必需的基础信息。</li>
+      </ul>
+      <p>我们使用上述信息来写入排行榜、按"每人每车"去重并保留最高分、统计累计局数，以及检测昵称是否已被占用。<strong>你的昵称和成绩会在全员排行榜中向其他玩家公开展示</strong>，请勿在昵称中填写真实姓名、联系方式等个人信息。若网络不可用或你未提交成绩，相关记录只保存在本机。</p>
+
+      <h3>2.4 访问统计与运行信息</h3>
+      <p>为了解本应用的访问情况与运行状况、改进游戏体验并保障服务安全，本应用接入了 WorkBuddy 访问统计 SDK（腾讯 TDEM 前端监控）。该 SDK 会在你使用过程中自动收集以下信息：</p>
+      <ul class="doc">
+        <li>页面访问记录（页面地址及访问时间）；</li>
+        <li>应用前台停留时长；</li>
+        <li>匿名设备标识（由统计 SDK 生成并保存，用于按设备去重统计）；</li>
+        <li>设备型号、操作系统版本、浏览器类型与版本、屏幕与语言等设备环境信息；</li>
+        <li>网络类型、IP 地址、访问来源类型等网络与日志信息。</li>
+      </ul>
+      <p>上述信息仅用于匿名化的统计分析、故障排查与体验优化，不用于识别你的真实身份，也不用于向你推送广告。</p>
+
+      <h3>2.5 我们不会收集的信息</h3>
+      <p>我们不会收集你的生物识别信息、宗教信仰、健康状况、金融账户、行踪轨迹、通讯内容等敏感个人信息；本应用<strong>无广告、无内购</strong>，不会向你推送商业营销信息。</p>
+    </section>
+
+    <section id="s3">
+      <h2><span class="no">03</span><span>应用权限与使用目的</span></h2>
+      <p>Android 版仅申请以下必要权限，且均与实现相应功能直接相关：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th><span>权限名称</span></th><th><span>使用目的</span></th><th><span>拒绝后的影响</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span><b>网络权限</b><br>INTERNET</span></td>
+              <td><span>加载应用页面、提交与读取全员排行榜成绩、加载访问统计组件</span></td>
+              <td><span>无法使用全员排行榜与访问统计，本机游戏不受影响</span></td>
+            </tr>
+            <tr>
+              <td><span><b>网络状态权限</b><br>ACCESS_NETWORK_STATE</span></td>
+              <td><span>判断当前网络是否可用，网络不可用时自动切换为本机排行榜</span></td>
+              <td><span>可能无法及时判断网络状态，排行榜连接体验受影响</span></td>
+            </tr>
+            <tr>
+              <td><span><b>振动权限</b><br>VIBRATE</span></td>
+              <td><span>在按键操作等场景提供轻量振动反馈</span></td>
+              <td><span>无振动反馈，可在系统设置中关闭振动</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">本应用不申请定位、相机、麦克风、通讯录、日历、通话记录、短信、存储读写、设备识别码等其他权限。游戏进行中可能请求浏览器"屏幕常亮"（Wake Lock）能力，用于防止游玩时手机熄屏，切换页面或退出后自动释放。通过浏览器访问网页版时，相关权限由浏览器统一管理。</p>
+    </section>
+
+    <section id="s4">
+      <h2><span class="no">04</span><span>第三方服务与信息共享</span></h2>
+      <p>为实现排行榜和访问统计功能，本应用会调用以下第三方服务/SDK：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span>服务 / SDK</span></th>
+              <th><span>提供方</span></th>
+              <th><span>使用目的</span></th>
+              <th><span>涉及的信息</span></th>
+              <th><span>隐私说明</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span><b>WorkBuddy 云服务</b><br>@tencent-ai/workbuddy-cloud-sdk</span></td>
+              <td><span>腾讯云计算（北京）有限责任公司</span></td>
+              <td><span>存储与读取全员排行榜数据、昵称查重</span></td>
+              <td><span>昵称、随机设备编号、成绩、行驶距离、车辆、游戏模式</span></td>
+              <td><span><a href="https://cloud.tencent.com/document/product/301/11470" target="_blank" rel="noopener noreferrer">腾讯云隐私保护声明</a></span></td>
+            </tr>
+            <tr>
+              <td><span><b>WorkBuddy 访问统计 SDK</b><br>@tencent-ai/workbuddy-analytics（内含腾讯 TDEM Web SDK）</span></td>
+              <td><span>腾讯云计算（北京）有限责任公司</span></td>
+              <td><span>页面访问量与运行状况统计、体验优化</span></td>
+              <td><span>页面访问记录、前台停留时长、匿名设备标识、设备与浏览器信息、网络类型、IP 地址</span></td>
+              <td><span><a href="https://cloud.tencent.com/document/product/301/11470" target="_blank" rel="noopener noreferrer">腾讯云隐私保护声明</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">为加载上述 SDK 脚本文件，应用会访问 jsDelivr、unpkg 公共静态资源服务；发起请求时产生的 IP 地址、请求时间、浏览器标识等基础网络日志，由对应 CDN 服务提供方按其隐私规则处理。</p>
+      <p>除本政策所述情形外，我们<strong>不会向任何第三方出售、出租或共享</strong>你的个人信息，也不会将你的个人信息用于本政策未载明的其他目的。仅在法律法规要求，或行政、司法机关依法提出要求时，我们可能依法提供必要信息。</p>
+    </section>
+
+    <section id="s5">
+      <h2><span class="no">05</span><span>信息的存储与保护</span></h2>
+      <p><strong>5.1 存储地点：</strong>本地信息存储在你的设备中；全员排行榜数据存储于 WorkBuddy 云服务的服务器内（由腾讯云计算（北京）有限责任公司提供）。关于该云服务的具体存储地域与期限规则，可查阅其隐私保护声明或通过本政策末尾的方式联系我们。</p>
+      <p><strong>5.2 存储期限：</strong></p>
+      <ul class="doc">
+        <li>本地信息：保存至你清除应用/站点数据或卸载应用时删除。</li>
+        <li>排行榜数据：按"昵称 + 车辆"仅保留最高分记录及累计对局统计，用于持续展示排行榜；当你提出删除请求后，我们将在 <strong>15 个工作日</strong>内删除或匿名化处理，法律法规另有规定的除外。</li>
+      </ul>
+      <p><strong>5.3 保护措施：</strong>数据传输使用 HTTPS 加密；我们遵循最小必要原则，不收集与功能无关的信息；对排行榜数据设置访问控制并限制访问范围。互联网环境并非绝对安全，若发生个人信息安全事件，我们将按照法律法规要求及时采取补救措施并告知你。</p>
+    </section>
+
+    <section id="s6">
+      <h2><span class="no">06</span><span>你的权利</span></h2>
+      <p>依据相关法律法规，你对个人信息享有查询、更正、删除、撤回同意等权利：</p>
+      <ul class="doc">
+        <li><strong>查询与更正：</strong>你可以在游戏内查看本机成绩与排行榜；昵称可在游戏菜单中直接修改。</li>
+        <li><strong>删除本地信息：</strong>在设备系统设置中清除本应用数据（或在浏览器中清除本站点数据），或卸载本应用。</li>
+        <li><strong>删除云端排行榜信息：</strong>发送邮件至本政策末尾的联系邮箱，说明你的昵称及希望删除的内容；我们将在 <strong>15 个工作日</strong>内核实并处理。</li>
+        <li><strong>撤回同意：</strong>你可以停止使用本应用、关闭网络或拒绝相关权限以限制相应功能；撤回同意不影响撤回前基于同意已进行的处理。</li>
+        <li><strong>投诉与反馈：</strong>如你对个人信息处理有疑问或投诉，可通过联系邮箱与我们沟通，我们将在 <strong>15 个工作日</strong>内回复。</li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2><span class="no">07</span><span>未成年人保护</span></h2>
+      <p>本应用面向一般用户，不会主动收集未成年人的个人信息。若你未满 14 周岁，请在监护人的同意和指导下阅读本政策并使用本应用；若监护人发现我们在未获监护人同意的情况下收集了儿童个人信息，请通过联系邮箱告知我们，我们将在核实后及时删除相关数据。</p>
+    </section>
+
+    <section id="s8">
+      <h2><span class="no">08</span><span>本政策的更新</span></h2>
+      <p>我们可能因功能调整或法律法规变化对本政策进行更新。更新后的政策将在本页面发布，并标注更新日期与生效日期；涉及重大变更的，我们会在应用内或页面显著位置提示。若你在政策更新后继续使用本应用，即视为你接受更新后的政策。</p>
+    </section>
+
+    <section id="s9">
+      <h2><span class="no">09</span><span>联系我们</span></h2>
+      <p>如你对本政策或你的个人信息处理有任何疑问、意见或请求，可通过以下方式联系我们：</p>
+      <div class="contact">
+        <div class="contact-row"><span class="k">开发者</span><span class="v">张子豪（个人开发者）</span></div>
+        <div class="contact-row"><span class="k">应用名称</span><span class="v">《总会更快一点》</span></div>
+        <div class="contact-row"><span class="k">适用平台</span><span class="v">Android（v1.0.1）、网页版</span></div>
+        <div class="contact-row"><span class="k">联系邮箱</span><span class="v"><a href="mailto:2408254423@qq.com">2408254423@qq.com</a></span></div>
+        <div class="contact-row"><span class="k">回复时限</span><span class="v">收到请求后 15 个工作日内</span></div>
+      </div>
+    </section>
+
+    <section id="history">
+      <h2><span class="no">附</span><span>更新记录</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th><span>版本</span></th><th><span>日期</span></th><th><span>说明</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span>v1.0</span></td>
+              <td><span>2026 年 12 月 18 日</span></td>
+              <td><span>首次发布并生效</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>© 2026 《总会更快一点》 · 开发者：张子豪（个人开发者）</p>
+  <p>本页面为《总会更快一点》隐私政策的独立网页，可通过浏览器直接访问。</p>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var map = {};
+  links.forEach(function(a){
+    var id = (a.getAttribute('href') || '').replace('#','');
+    if(id) map[id] = a;
+  });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var a = map[entry.target.id];
+          if(!a) return;
+          links.forEach(function(l){ l.classList.remove('active'); });
+          a.classList.add('active');
+          if(a.scrollIntoView && a.parentElement && a.parentElement.scrollWidth > a.parentElement.clientWidth){
+            a.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+          }
+        }
+      });
+    }, {rootMargin:'-84px 0px -68% 0px', threshold:0});
+    Array.prototype.forEach.call(document.querySelectorAll('section[id]'), function(s){ obs.observe(s); });
+  }
+  var topBtn = document.getElementById('toTop');
+  if(topBtn){
+    window.addEventListener('scroll', function(){
+      topBtn.classList.toggle('show', window.scrollY > 480);
+    }, {passive:true});
+    topBtn.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+})();
+</script>
+</body>
+</html>
